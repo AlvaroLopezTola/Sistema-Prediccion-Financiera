@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comparativa de Clientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #f8fafc, #e2e8f0);
+            padding: 40px;
+        }
+        .shap-img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .cliente-box {
+            flex: 1;
+            margin: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="/" class="btn btn-outline-primary position-absolute top-0 start-0 m-3">⬅️ Inicio</a>
+    <div class="container text-center">
+        <h1 class="mb-4">🔍 Comparativa entre dos clientes</h1>
+        <div class="row justify-content-center">
+            <div class="col-md-5 cliente-box">
+                <h4>Cliente {{ id1 + 1 }}</h4>
+                <ul class="list-group mb-3">
+                    <li class="list-group-item">💰 Ingresos: <strong>{{ c1['ingresos'] }}</strong></li>
+                    <li class="list-group-item">💳 Deudas: <strong>{{ c1['deudas'] }}</strong></li>
+                    <li class="list-group-item">📈 Historial: <strong>{{ c1['historial_crediticio'] }}</strong></li>
+                    <li class="list-group-item">🔎 Riesgo: <strong>{{ '%.2f'|format(c1['riesgo']) }}</strong></li>
+                    <li class="list-group-item">📌 Recomendación: <strong>{{ c1['recomendacion'] }}</strong></li>
+                </ul>
+                <img src="{{ url_for('static', filename=img1) }}" class="shap-img">
+            </div>
+            <div class="col-md-5 cliente-box">
+                <h4>Cliente {{ id2 + 1 }}</h4>
+                <ul class="list-group mb-3">
+                    <li class="list-group-item">💰 Ingresos: <strong>{{ c2['ingresos'] }}</strong></li>
+                    <li class="list-group-item">💳 Deudas: <strong>{{ c2['deudas'] }}</strong></li>
+                    <li class="list-group-item">📈 Historial: <strong>{{ c2['historial_crediticio'] }}</strong></li>
+                    <li class="list-group-item">🔎 Riesgo: <strong>{{ '%.2f'|format(c2['riesgo']) }}</strong></li>
+                    <li class="list-group-item">📌 Recomendación: <strong>{{ c2['recomendacion'] }}</strong></li>
+                </ul>
+                <img src="{{ url_for('static', filename=img2) }}" class="shap-img">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

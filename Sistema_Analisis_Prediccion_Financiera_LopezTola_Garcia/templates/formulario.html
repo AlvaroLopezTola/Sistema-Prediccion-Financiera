@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Cliente</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+{% include 'navbar.html' %}
+
+<div class="container py-5">
+    <div class="card shadow mx-auto" style="max-width: 500px;">
+        <div class="card-body">
+            <h2 class="text-center mb-4">📝 Evaluar cliente manualmente</h2>
+            <form action="/resultado" method="post">
+                <div class="form-floating mb-3">
+                    <input type="number" name="ingresos" class="form-control" required>
+                    <label>Ingresos (€)</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="number" name="deudas" class="form-control" required>
+                    <label>Deudas (€)</label>
+                </div>
+                <div class="form-floating mb-4">
+                    <input type="number" step="0.01" name="historial" class="form-control" required>
+                    <label>Historial crediticio (0.0 - 1.0)</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Evaluar</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body></html>

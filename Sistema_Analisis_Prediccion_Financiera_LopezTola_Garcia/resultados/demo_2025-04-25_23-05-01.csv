@@ -1,0 +1,4 @@
+ingresos,deudas,historial_crediticio,riesgo,recomendacion
+1200,500,0.6,0.6076414776224076,Revisar manualmente
+3000,1200,0.8,0.42228039016058827,Revisar manualmente
+1500,800,0.3,0.837750954239941,No recomendar crédito

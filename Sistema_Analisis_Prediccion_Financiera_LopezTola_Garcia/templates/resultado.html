@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados de Evaluación</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+{% include 'navbar.html' %}
+
+<div class="container py-4">
+    <h1 class="text-center mb-4">📊 Resultados de Evaluación</h1>
+
+    {% for index, row in datos.iterrows() %}
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Cliente {{ index + 1 }}</h5>
+            <ul class="list-group list-group-flush mb-3">
+                <li class="list-group-item">💰 Ingresos: {{ row['ingresos'] }}</li>
+                <li class="list-group-item">💳 Deudas: {{ row['deudas'] }}</li>
+                <li class="list-group-item">📈 Historial: {{ row['historial_crediticio'] }}</li>
+                <li class="list-group-item">🔎 Riesgo: {{ "%.2f"|format(row['riesgo']) }}</li>
+                <li class="list-group-item">📌 Recomendación: {{ row['recomendacion'] }}</li>
+            </ul>
+            <a href="{{ url_for('explicacion', cliente_id=index) }}" class="btn btn-outline-primary">🔍 Ver explicación</a>
+        </div>
+    </div>
+    {% endfor %}
+
+    <hr class="my-5">
+
+    <h3 class="text-center mb-4">📑 Comparar dos clientes</h3>
+    <form action="/comparar_personalizado" method="get" class="d-flex justify-content-center gap-3">
+        <select name="id1" class="form-select w-auto">
+            {% for i in range(datos.shape[0]) %}
+                <option value="{{ i }}">Cliente {{ i + 1 }}</option>
+            {% endfor %}
+        </select>
+        <select name="id2" class="form-select w-auto">
+            {% for i in range(datos.shape[0]) %}
+                <option value="{{ i }}">Cliente {{ i + 1 }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-success">📊 Comparar</button>
+    </form>
+
+</div>
+
+</body>
+</html>
+
